@@ -96,6 +96,7 @@
 
         const ecran = stage.querySelector('.scene-stage__ecran');
         const frames = Array.from(stage.querySelectorAll('.scene-stage__frame'));
+        const legendes = Array.from(stage.querySelectorAll('.scene-stage__legende-item'));
         const pistes = Array.from(stage.querySelectorAll('.piste-btn'));
         const titreEl = stage.querySelector('[data-stage-titre]');
         const texteEl = stage.querySelector('[data-stage-texte]');
@@ -114,6 +115,11 @@
             frames.forEach((frame, idx) => {
                 frame.classList.toggle('is-active', idx === index);
                 frame.setAttribute('aria-hidden', String(idx !== index));
+            });
+
+            legendes.forEach((leg, idx) => {
+                leg.classList.toggle('is-active', idx === index);
+                leg.setAttribute('aria-hidden', String(idx !== index));
             });
 
             // Relance proprement l'animation de la barre de progression active

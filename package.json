@@ -8,8 +8,7 @@
     "sync:drive": "node scripts/sync-drive.js",
     "build": "eleventy",
     "build:drive": "npm run sync:drive && npm run build",
-    "build:beta": "BETA=1 eleventy --pathprefix=/beta/ --output=beta",
-    "build:beta:site": "BETA=1 ELEVENTY_OUTPUT_DIR=_site/beta eleventy --pathprefix=/beta/ --output=_site/beta"
+    "build:beta": "BETA=1 eleventy --pathprefix=/beta/ --output=beta"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.6",

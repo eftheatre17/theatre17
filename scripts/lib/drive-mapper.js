@@ -2,6 +2,7 @@
  * Convertit les documents Google Docs parsés en modèle de données unifié pour Eleventy.
  */
 
+const { normalizePhotoFilename } = require("./drive-client");
 const {
   escapeHtml,
   normalizeKey,
@@ -213,7 +214,7 @@ function mapAccueil(parsedDoc, meta, siteBase) {
   const carrouselTable = carrouselSec && carrouselSec.blocks.find((b) => b.type === "table");
   const carrousel = tableToRecords(carrouselTable)
     .map((rec) => ({
-      photo: recordCell(rec, "fichier photo", "photo", "fichier").text.trim(),
+      photo: normalizePhotoFilename(recordCell(rec, "fichier photo", "photo", "fichier").text),
       onglet: recordCell(rec, "onglet").text.trim(),
       titre: recordCell(rec, "titre").text.trim(),
       legende: recordCell(rec, "legende").text.trim(),
@@ -264,7 +265,7 @@ function mapAccueil(parsedDoc, meta, siteBase) {
       paragraphes: descField ? descField.paragraphs : [],
       metaLabel,
       metaValeur,
-      photo: getText(okv, "photo", "fichier photo"),
+      photo: normalizePhotoFilename(getText(okv, "photo", "fichier photo")),
       alt: getText(okv, "description photo", "alt"),
       boutons,
     });
@@ -324,7 +325,7 @@ function mapAccueil(parsedDoc, meta, siteBase) {
     introOffres: getText(kv, "intro section offres"),
     titreValeurs: getText(kv, "titre section valeurs"),
     introValeurs: getText(kv, "intro section valeurs"),
-    portraitPhoto: getText(kv, "photo portrait"),
+    portraitPhoto: normalizePhotoFilename(getText(kv, "photo portrait")),
     portraitAlt: getText(kv, "description photo portrait"),
     carrousel,
     reperes,

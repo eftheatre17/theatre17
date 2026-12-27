@@ -15,7 +15,7 @@ const {
   listFolder,
   exportGoogleDocHtml,
   downloadImageBuffer,
-  sanitizeImageFilename,
+  normalizePhotoFilename,
   writeBufferAtomically,
 } = require("./lib/drive-client");
 const { parseGoogleDocHtml } = require("./lib/gdoc-parser");
@@ -140,8 +140,15 @@ async function main() {
       );
       if (photosFolder) {
         const photoEntries = await listFolder(photosFolder.id, { apiKey });
+        for (const entry of photoEntries) {
+          if (entry.kind === "file" && /\.(heic|heif)$/i.test(entry.title || "")) {
+            throw new Error(
+              `Le fichier "${entry.title}" est au format HEIC/HEIF (iPhone), non pris en charge. Exportez-le en JPG ou PNG avant de l'importer dans photos/.`
+            );
+          }
+        }
         for (const imgEntry of photoEntries.filter(isImageEntry)) {
-          const filename = sanitizeImageFilename(imgEntry.title);
+          const filename = normalizePhotoFilename(imgEntry.title);
           if (!filename) continue;
           if (downloadedImages.has(filename)) {
             throw new Error(

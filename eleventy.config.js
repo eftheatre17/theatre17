@@ -59,7 +59,7 @@ async function imageShortcode(src, alt, sizes = "100vw", classes = "", eager = f
     urlPath: "/img/",
     filenameFormat: (id, src, width, format) => {
       const name = path.basename(src, path.extname(src));
-      return `${name}-${width}w.${format}`;
+      return `${name}-${id}-${width}w.${format}`;
     },
   });
 

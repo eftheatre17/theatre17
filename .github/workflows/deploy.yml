@@ -37,19 +37,14 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
-      - name: Construire le site en ligne (version figée du dépôt)
-        run: npm run build
-        env:
-          DRIVE_SOURCE: snapshot
-
-      - name: Synchroniser les contenus depuis Google Drive (pour /beta/)
+      - name: Synchroniser les contenus depuis Google Drive
         run: npm run sync:drive
         env:
           GOOGLE_DRIVE_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_FOLDER_ID || '1D2eNT9PTdWfO_ulTIapSJWcMMMj9InkS' }}
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
 
-      - name: Construire la version d'essai /beta/ (pilotée par Google Drive)
-        run: npm run build:beta:site
+      - name: Construire le site
+        run: npm run build
 
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5

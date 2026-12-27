@@ -381,24 +381,48 @@ summary:focus-visible,
 
 .scene-stage__pied {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 1rem;
-    align-items: center;
+    align-items: start;
     padding: 0.95rem 0 0;
+}
+
+.scene-stage__legende {
+    display: grid;
+    align-items: start;
+    min-width: 0;
+}
+
+.scene-stage__legende-item {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 400ms ease, visibility 0s linear 400ms;
+    pointer-events: none;
+}
+
+.scene-stage__legende-item.is-active {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 400ms ease, visibility 0s linear 0s;
+    pointer-events: auto;
 }
 
 .scene-stage__legende strong {
     display: block;
     font-family: var(--font-display);
     font-size: 1.35rem;
+    line-height: 1.12;
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--ambre);
+    margin-bottom: 0.22rem;
 }
 
 .scene-stage__legende span {
     display: block;
     font-size: 0.92rem;
+    line-height: 1.45;
     color: var(--ivoire-doux);
 }
 
@@ -426,13 +450,18 @@ summary:focus-visible,
 
 .scene-stage__pistes {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.65rem;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: clamp(0.35rem, 1vw, 0.6rem);
     margin-top: 0.85rem;
 }
 
 .piste-btn {
     appearance: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 0;
     border: none;
     background: transparent;
     text-align: left;
@@ -443,6 +472,7 @@ summary:focus-visible,
 
 .piste-btn__barre {
     display: block;
+    width: 100%;
     height: 3px;
     background: rgba(244, 241, 234, 0.18);
     margin-bottom: 0.45rem;
@@ -468,14 +498,20 @@ summary:focus-visible,
 }
 
 .piste-btn__nom {
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.88rem;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
 }
 
 .piste-btn.is-active .piste-btn__nom {
     color: var(--ivoire);
-    font-weight: 600;
 }
 
 /* Bandeau repères */
@@ -1487,6 +1523,17 @@ summary:focus-visible,
         flex-direction: column;
         bottom: calc(-1 * 1.25rem);
     }
+    .scene-stage__legende strong {
+        font-size: 1.22rem;
+    }
+    .stage-btn {
+        width: 34px;
+        height: 34px;
+    }
+    .piste-btn__nom {
+        font-size: 0.76rem;
+        letter-spacing: 0.015em;
+    }
 }
 
 @media (max-height: 500px) {
@@ -1497,6 +1544,7 @@ summary:focus-visible,
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
         scroll-behavior: auto !important;
     }
 }

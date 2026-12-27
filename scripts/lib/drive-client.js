@@ -196,8 +196,13 @@ async function downloadImageBuffer(fileId, filename, { apiKey } = {}) {
   const ctype = (res.headers.get("content-type") || "").toLowerCase();
   const buf = Buffer.from(await res.arrayBuffer());
   if (ctype.includes("text/html")) {
-    const sample = buf.toString("utf8", 0, 500);
+    const sample = buf.toString("utf8", 0, 1200);
     assertNotLoginRedirect(res, sample, `Image ${filename}`);
+    if (/virus scan warning|too large for Google to scan/i.test(sample)) {
+      throw new Error(
+        `L'image "${filename}" dépasse la limite de téléchargement direct Google Drive (> 25 Mo). Compressez-la avant de l'importer.`
+      );
+    }
     throw new Error(`Google Drive a renvoyé du HTML au lieu de l'image "${filename}".`);
   }
   const fmt = detectImageFormat(buf);
@@ -209,10 +214,20 @@ async function downloadImageBuffer(fileId, filename, { apiKey } = {}) {
   return { buffer: buf, format: fmt };
 }
 
-function sanitizeImageFilename(name) {
+function normalizePhotoFilename(name) {
   const base = path.basename(String(name || "").trim());
-  const cleaned = base.replace(/[^a-zA-Z0-9._-]/g, "-");
-  return cleaned;
+  if (!base) return "";
+  return base
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function sanitizeImageFilename(name) {
+  return normalizePhotoFilename(name);
 }
 
 async function writeBufferAtomically(targetPath, buf) {
@@ -226,6 +241,7 @@ module.exports = {
   exportGoogleDocHtml,
   downloadImageBuffer,
   detectImageFormat,
+  normalizePhotoFilename,
   sanitizeImageFilename,
   writeBufferAtomically,
 };

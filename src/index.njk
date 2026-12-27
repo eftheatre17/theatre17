@@ -3,7 +3,6 @@ layout: layouts/base.njk
 permalink: /
 ---
 {%- set accueil = drive.accueil %}
-{%- set premiereDiapo = accueil.carrousel[0] %}
 <!-- Ouverture plateau sombre -->
 <section class="plateau-hero">
     <div class="container plateau-grid">
@@ -37,11 +36,16 @@ permalink: /
                 {%- endfor %}
             </div>
 
-            {%- if premiereDiapo %}
+            {%- if accueil.carrousel and accueil.carrousel.length %}
             <div class="scene-stage__pied">
                 <div class="scene-stage__legende" aria-live="polite">
-                    <strong data-stage-titre>{{ premiereDiapo.titre }}</strong>
-                    <span data-stage-texte>{{ premiereDiapo.legende }}</span>
+                    {%- for slide in accueil.carrousel %}
+                    <div class="scene-stage__legende-item{% if loop.first %} is-active{% endif %}"
+                         aria-hidden="{% if loop.first %}false{% else %}true{% endif %}">
+                        <strong>{{ slide.titre }}</strong>
+                        <span>{{ slide.legende }}</span>
+                    </div>
+                    {%- endfor %}
                 </div>
                 <div class="scene-stage__outils">
                     <button type="button" class="stage-btn" data-stage-prev aria-label="Diapositive précédente">‹</button>
