@@ -6,6 +6,8 @@ const crypto = require("crypto");
 // Construction de la version d'essai, publiee dans un sous-dossier
 // (theatre17.fr/beta/) a cote du site classique, qui reste intact.
 const BETA = process.env.BETA === "1";
+const OUTPUT_DIR = process.env.ELEVENTY_OUTPUT_DIR || (BETA ? "beta" : "_site");
+const USE_SNAPSHOT_ONLY = (process.env.DRIVE_SOURCE || "").toLowerCase() === "snapshot";
 
 /**
  * Raccourci {% image %} : convertit une image source en AVIF + WebP + JPEG,
@@ -15,19 +17,45 @@ const BETA = process.env.BETA === "1";
  * Les PNG d'origine (2,7 Mo au total) restent dans src/ et ne sont jamais
  * publies : seules les versions optimisees partent en production.
  */
+/**
+ * Résout le chemin d'une image source :
+ * 1. Photo fraîchement synchronisée depuis Google Drive (.cache/drive/img/)
+ * 2. Image locale de repli dans src/img/
+ * 3. Chemin tel quel depuis la racine du projet
+ */
+function resolveImagePath(src) {
+  const cleanSrc = String(src || "").trim();
+  const candidates = [];
+  if (!USE_SNAPSHOT_ONLY) {
+    candidates.push(path.join(__dirname, ".cache", "drive", "img", cleanSrc));
+  }
+  candidates.push(path.join(__dirname, "src", "img", cleanSrc));
+  candidates.push(path.isAbsolute(cleanSrc) ? cleanSrc : path.join(__dirname, cleanSrc));
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return candidate;
+    }
+  }
+  throw new Error(
+    `Image source introuvable : "${src}" (cherché dans ${USE_SNAPSHOT_ONLY ? "src/img" : ".cache/drive/img et src/img"}).`
+  );
+}
+
 async function imageShortcode(src, alt, sizes = "100vw", classes = "", eager = false) {
   if (alt === undefined) {
     throw new Error(`Texte alternatif manquant pour l'image : ${src}`);
   }
 
-  const metadata = await Image(src, {
+  const resolvedSrc = resolveImagePath(src);
+
+  const metadata = await Image(resolvedSrc, {
     widths: [400, 800, 1200, 1600],
     formats: ["avif", "webp", "jpeg"],
     // Les images optimisees doivent atterrir dans le meme dossier de
     // sortie que le reste du site (_site en temps normal, beta/ pour la
     // version d'essai). L'adresse, elle, reste absolue : le greffon
     // HtmlBasePlugin y ajoute le prefixe voulu.
-    outputDir: BETA ? "./beta/img/" : "./_site/img/",
+    outputDir: path.join(".", OUTPUT_DIR, "img") + path.sep,
     urlPath: "/img/",
     filenameFormat: (id, src, width, format) => {
       const name = path.basename(src, path.extname(src));
@@ -67,6 +95,7 @@ module.exports = async function (eleventyConfig) {
 
   eleventyConfig.addWatchTarget("src/css/");
   eleventyConfig.addWatchTarget("src/js/");
+  eleventyConfig.addWatchTarget(".cache/drive/content.json");
 
   eleventyConfig.addNunjucksAsyncShortcode("image", imageShortcode);
 

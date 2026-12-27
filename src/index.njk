@@ -1,62 +1,47 @@
 ---
 layout: layouts/base.njk
 permalink: /
-title: "Cours de théâtre et d'éloquence — La Rochelle | Théâtre 17"
-description: "Cours de théâtre et d'éloquence pour enfants, adolescents et adultes à Dompierre-sur-Mer, La Jarrie et près de La Rochelle. Inscriptions 2026-2027 ouvertes."
-ogTitle: "Théâtre 17 — Cours de théâtre enfants, ados et adultes"
-ogDescription: "Découvrez l'art du théâtre avec Emmanuelle Foltête. Cours pour tous niveaux à La Rochelle et environs."
-jsonLd: |
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://theatre17.fr/#emmanuelle",
-    "name": "Emmanuelle Foltête",
-    "jobTitle": "Professeure de théâtre et d'éloquence",
-    "description": "Professeure de théâtre et d'éloquence à Dompierre-sur-Mer, La Jarrie et La Rochelle depuis 2017.",
-    "url": "https://theatre17.fr",
-    "worksFor": { "@id": "https://theatre17.fr/#organisation" }
-  }
 ---
+{%- set accueil = drive.accueil %}
+{%- set premiereDiapo = accueil.carrousel[0] %}
 <!-- Ouverture plateau sombre -->
 <section class="plateau-hero">
     <div class="container plateau-grid">
         <div>
-            <p class="etiquette etiquette--ambre">Charente-Maritime · Saison 2026–2027</p>
-            <h1>Cours de <span>théâtre</span> &amp; éloquence</h1>
+            <p class="etiquette etiquette--ambre">{{ accueil.etiquette }}</p>
+            <h1>{{ accueil.titrePrincipalHtml | safe }}</h1>
             <p class="plateau-chapo">
-                Avec <strong>{{ site.professeure }}</strong> — venez découvrir votre potentiel scénique. Cours hebdomadaires pour enfants dès 7 ans, adolescents et adultes à Dompierre-sur-Mer et La Jarrie, et stages d'éloquence près de La Rochelle.
+                {%- if accueil.accrocheDejaPrefixee -%}
+                {{ accueil.accroche }}
+                {%- else -%}
+                Avec <strong>{{ site.professeure }}</strong> — {{ accueil.accrocheLower }}
+                {%- endif -%}
             </p>
             <div class="plateau-actions">
-                <a href="/dompierre/" class="btn btn--ambre">Dompierre-sur-Mer</a>
-                <a href="/la-jarrie/" class="btn btn--fantome">La Jarrie</a>
-                <a href="/eloquence/" class="btn btn--fantome">Éloquence</a>
+                {%- for p in drive.inscriptions %}
+                <a href="{{ p.permalink }}" class="btn {% if loop.first %}btn--ambre{% else %}btn--fantome{% endif %}">{{ p.lieu or p.navLabel }}</a>
+                {%- endfor %}
             </div>
         </div>
 
         <!-- Scène cross-fade avec barre de progression -->
         <div class="scene-stage" data-plateau role="region" aria-roledescription="carrousel" aria-label="Le théâtre en images">
             <div class="scene-stage__ecran">
-                <div class="scene-stage__frame is-active" aria-hidden="false"
-                     data-titre="Un espace d'expression libre"
-                     data-texte="Développez votre potentiel sur scène au sein d'une ambiance chaleureuse">
-                    {% image "src/img/theatre1.png", "Scène de théâtre moderne avec un éclairage chaleureux", "(max-width: 980px) 100vw, 700px", "", true %}
+                {%- for slide in accueil.carrousel %}
+                <div class="scene-stage__frame{% if loop.first %} is-active{% endif %}"
+                     aria-hidden="{% if loop.first %}false{% else %}true{% endif %}"
+                     data-titre="{{ slide.titre }}"
+                     data-texte="{{ slide.legende }}">
+                    {% image slide.photo, slide.alt, "(max-width: 980px) 100vw, 700px", "", loop.first %}
                 </div>
-                <div class="scene-stage__frame" aria-hidden="true"
-                     data-titre="Apprentissage collectif"
-                     data-texte="Cours adaptés à tous âges et tous niveaux, enfants comme adultes">
-                    {% image "src/img/theatre2.png", "Cours de théâtre réunissant plusieurs élèves", "(max-width: 980px) 100vw, 700px" %}
-                </div>
-                <div class="scene-stage__frame" aria-hidden="true"
-                     data-titre="Compétences"
-                     data-texte="Vous maîtriserez les techniques de diction, d'expression et de jeu scénique">
-                    {% image "src/img/theatre3.png", "Texte de théâtre annoté lors d'une répétition", "(max-width: 980px) 100vw, 700px" %}
-                </div>
+                {%- endfor %}
             </div>
 
+            {%- if premiereDiapo %}
             <div class="scene-stage__pied">
                 <div class="scene-stage__legende" aria-live="polite">
-                    <strong data-stage-titre>Un espace d'expression libre</strong>
-                    <span data-stage-texte>Développez votre potentiel sur scène au sein d'une ambiance chaleureuse</span>
+                    <strong data-stage-titre>{{ premiereDiapo.titre }}</strong>
+                    <span data-stage-texte>{{ premiereDiapo.legende }}</span>
                 </div>
                 <div class="scene-stage__outils">
                     <button type="button" class="stage-btn" data-stage-prev aria-label="Diapositive précédente">‹</button>
@@ -64,20 +49,15 @@ jsonLd: |
                     <button type="button" class="stage-btn" data-stage-pause aria-label="Mettre le carrousel en pause">❚❚</button>
                 </div>
             </div>
+            {%- endif %}
 
             <div class="scene-stage__pistes" role="tablist" aria-label="Choisir une diapositive">
-                <button type="button" class="piste-btn is-active" role="tab" aria-selected="true">
+                {%- for slide in accueil.carrousel %}
+                <button type="button" class="piste-btn{% if loop.first %} is-active{% endif %}" role="tab" aria-selected="{% if loop.first %}true{% else %}false{% endif %}">
                     <span class="piste-btn__barre"><span class="piste-btn__remplissage"></span></span>
-                    <span class="piste-btn__nom">01 · Expression</span>
+                    <span class="piste-btn__nom">{{ slide.onglet }}</span>
                 </button>
-                <button type="button" class="piste-btn" role="tab" aria-selected="false">
-                    <span class="piste-btn__barre"><span class="piste-btn__remplissage"></span></span>
-                    <span class="piste-btn__nom">02 · Collectif</span>
-                </button>
-                <button type="button" class="piste-btn" role="tab" aria-selected="false">
-                    <span class="piste-btn__barre"><span class="piste-btn__remplissage"></span></span>
-                    <span class="piste-btn__nom">03 · Compétences</span>
-                </button>
+                {%- endfor %}
             </div>
         </div>
     </div>
@@ -87,10 +67,9 @@ jsonLd: |
 <div class="reperes">
     <div class="container">
         <ul class="reperes-liste">
-            <li><strong>Dès 7 ans</strong><span>Enfants, ados et adultes, tous niveaux</span></li>
-            <li><strong>3 salles</strong><span>Dompierre-sur-Mer, Chagnolet &amp; La Jarrie</span></li>
-            <li><strong>Depuis 2017</strong><span>Cours &amp; stages autour de La Rochelle</span></li>
-            <li><strong>Spectacles</strong><span>Représentations sur scène chaque saison</span></li>
+            {%- for r in accueil.reperes %}
+            <li><strong>{{ r.titre }}</strong><span>{{ r.precision }}</span></li>
+            {%- endfor %}
         </ul>
     </div>
 </div>
@@ -103,61 +82,40 @@ jsonLd: |
                 <p class="etiquette">Les cours &amp; stages</p>
                 <h2>{{ site.nom }}</h2>
             </div>
-            <p>
-                Venez explorer l'art dramatique à travers des cours adaptés à tous les niveaux, des débutants
-                aux confirmés. Enfants dès 7 ans, adolescents et adultes se retrouvent chaque semaine à
-                Dompierre-sur-Mer et à La Jarrie, près de La Rochelle.
-            </p>
+            <p>{{ accueil.introOffres }}</p>
         </div>
 
         <div class="magazine-grid">
-            <article class="bloc-offre bloc-offre--vedette">
+            {%- for offre in accueil.offres %}
+            {%- set imgSizes = "(max-width: 980px) 100vw, 620px" if offre.vedette else "(max-width: 980px) 100vw, 560px" %}
+            <article class="bloc-offre{% if offre.vedette %} bloc-offre--vedette{% endif %}">
                 <div class="bloc-offre__media">
-                    {% image "src/img/theatre2.png", "Apprentissage du théâtre en groupe", "(max-width: 980px) 100vw, 620px" %}
+                    {% image offre.photo, offre.alt, imgSizes %}
                 </div>
                 <div class="bloc-offre__corps">
-                    <p class="etiquette">Hebdomadaire · Septembre à juin</p>
-                    <h3>Cours de théâtre enfants et ados</h3>
-                    <p>Développez votre expressivité, votre présence scénique et votre créativité à travers des exercices pratiques et des mises en scène collectives.</p>
-                    <p>Les groupes se retrouvent une fois par semaine de septembre à juin, par tranche d'âge,
-                       et montent ensemble un spectacle de fin d'année. Débutants bienvenus, dès 7 ans.</p>
-                    <p class="bloc-offre__meta"><strong>Lieux :</strong> Dompierre-sur-Mer, La Jarrie</p>
+                    {%- if offre.etiquette %}
+                    <p class="etiquette">{{ offre.etiquette }}</p>
+                    {%- endif %}
+                    <h3>{{ offre.titre }}</h3>
+                    {%- for para in offre.paragraphes %}
+                    <p>{{ para }}</p>
+                    {%- endfor %}
+                    {%- if offre.metaValeur %}
+                    <p class="bloc-offre__meta">
+                        {%- if offre.metaLabel %}<strong>{{ offre.metaLabel }}</strong> {% endif -%}
+                        {{ offre.metaValeur }}
+                    </p>
+                    {%- endif %}
+                    {%- if offre.boutons and offre.boutons.length %}
                     <div class="bloc-offre__actions">
-                        <a href="/dompierre/" class="btn">Nos cours à Dompierre</a>
-                        <a href="/la-jarrie/" class="btn btn--contour">Nos cours à La Jarrie</a>
+                        {%- for btn in offre.boutons %}
+                        <a href="{{ btn.url }}" class="{{ btn.classe }}">{{ btn.texte }}</a>
+                        {%- endfor %}
                     </div>
+                    {%- endif %}
                 </div>
             </article>
-
-            <article class="bloc-offre">
-                <div class="bloc-offre__media">
-                    {% image "src/img/eloquence.png", "Prise de parole en public lors d'un cours d'éloquence", "(max-width: 980px) 100vw, 560px" %}
-                </div>
-                <div class="bloc-offre__corps">
-                    <p class="etiquette">Stages ponctuels</p>
-                    <h3>Cours d'éloquence</h3>
-                    <p>Maîtrisez l'art de la prise de parole en public. Apprenez à communiquer avec assurance et impact, dans toutes les situations professionnelles et personnelles.</p>
-                    <p class="bloc-offre__meta"><strong>Lieu :</strong> Dompierre-sur-Mer</p>
-                    <div class="bloc-offre__actions">
-                        <a href="/eloquence/" class="btn btn--contour">Plus d'informations</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="bloc-offre">
-                <div class="bloc-offre__media">
-                    {% image "src/img/theatre1.png", "Atelier de théâtre sur une scène éclairée", "(max-width: 980px) 100vw, 560px" %}
-                </div>
-                <div class="bloc-offre__corps">
-                    <p class="etiquette">Projets sur mesure</p>
-                    <h3>Ateliers thématiques</h3>
-                    <p>Contactez-moi pour créer un atelier sur mesure : improvisation, travail du corps, voix, texte classique ou contemporain. Tout s'apprend !</p>
-                    <p class="bloc-offre__meta"><strong>Public :</strong> enfants, adolescents, adultes, débutants et confirmés</p>
-                    <div class="bloc-offre__actions">
-                        <a href="/contact/" class="btn btn--contour">Contactez-moi</a>
-                    </div>
-                </div>
-            </article>
+            {%- endfor %}
         </div>
     </div>
 </section>
@@ -166,12 +124,11 @@ jsonLd: |
 <section class="section section--sombre">
     <div class="container bio-coulisses">
         <div class="bio-portrait">
-            {% image "src/img/moi.png", "Portrait d'Emmanuelle Foltête, professeure de théâtre et d'éloquence à La Rochelle, Dompierre-sur-Mer et La Jarrie", "290px" %}
+            {% image accueil.portraitPhoto, accueil.portraitAlt, "290px" %}
             <ul class="bio-jalons">
-                <li><strong>Nice</strong><span>Premiers pas sur scène dès 6 ans, Conservatoire &amp; Université de théâtre</span></li>
-                <li><strong>Paris</strong><span>Compagnie, écriture, jeu et projets événementiels</span></li>
-                <li><strong>2014</strong><span>Installation à La Rochelle</span></li>
-                <li><strong>2017</strong><span>Professeure de théâtre et d'éloquence en Charente-Maritime</span></li>
+                {%- for j in accueil.jalons %}
+                <li><strong>{{ j.etape }}</strong><span>{{ j.detail }}</span></li>
+                {%- endfor %}
             </ul>
         </div>
 
@@ -179,30 +136,9 @@ jsonLd: |
             <p class="etiquette etiquette--ambre">Me connaître</p>
             <h2>{{ site.professeure }}</h2>
             <p class="bio-recit__sous">Professeure de théâtre et d'éloquence</p>
-            <p>Une vie de théâtre, de Nice à La Rochelle en passant par Paris.</p>
-            <p>
-                Dès 6 ans, j'ai découvert le théâtre à Nice, et très vite, monter sur scène est devenu
-                une évidence : un moyen de m'épanouir, de m'exprimer et d'aller à la rencontre des mots,
-                des histoires et de leurs personnages.
-            </p>
-            <p>
-                Après le Cousin Bibi Club, le Conservatoire, l'Espace Magnan et l'Université de théâtre,
-                j'ai intégré une compagnie, joué, écrit, et complété mon parcours par un diplôme complet
-                de maquilleuse professionnelle, de multiflexologue du visage et d'un bachelor chargée de
-                projets événementiels.
-            </p>
-            <p>
-                Installée à La Rochelle depuis 2014, je suis professeure de théâtre et d'éloquence à
-                Dompierre-sur-Mer, La Jarrie et La Rochelle depuis 2017. Je transmets ma passion à des
-                enfants, des adolescents et des adultes, dans différentes structures privées
-                (France Travail, Ville de La Rochelle, CIPECMA, Comédie La Rochelle, ISFAC) et publiques
-                (lycées, collèges, écoles, associations).
-            </p>
-            <p>
-                Transmettre, c'est apprendre une deuxième fois — et c'est une source infinie de plaisir,
-                de rencontres, de surprises, d'émotions partagées et d'adrénaline dont je ne pourrais
-                plus me passer.
-            </p>
+            {%- for p in accueil.biographie %}
+            <p>{{ p.richHtml | safe }}</p>
+            {%- endfor %}
         </div>
     </div>
 </section>
@@ -213,30 +149,18 @@ jsonLd: |
         <div class="section-titre">
             <div>
                 <p class="etiquette">L'expérience collective</p>
-                <h2>Nous rejoindre vous intéresse ?</h2>
+                <h2>{{ accueil.titreValeurs }}</h2>
             </div>
-            <p>
-                Rejoindre un club de théâtre, c'est retrouver le même groupe chaque semaine, toute l'année,
-                avec l'humain au cœur de chaque séance : le développement personnel et le lien social y sont
-                la première richesse.
-            </p>
+            <p>{{ accueil.introValeurs }}</p>
         </div>
 
         <div class="valeurs-bande">
+            {%- for v in accueil.valeurs %}
             <article class="valeur-carte">
-                <h3>Confiance en soi</h3>
-                <p>Apprenez à vous exprimer avec assurance, développez votre présence et votre impact personnel. Le théâtre aide à surmonter la timidité et à oser se montrer.</p>
+                <h3>{{ v.titre }}</h3>
+                <p>{{ v.texte }}</p>
             </article>
-
-            <article class="valeur-carte">
-                <h3>Créativité</h3>
-                <p>Développez votre imagination et votre capacité à créer des personnages, des situations, des émotions. Explorez de nouvelles facettes de votre personnalité.</p>
-            </article>
-
-            <article class="valeur-carte">
-                <h3>Travail d'équipe</h3>
-                <p>Apprenez à écouter, à vous adapter, à collaborer. Le théâtre est une pratique collective qui forge des liens durables et développe l'empathie.</p>
-            </article>
+            {%- endfor %}
         </div>
     </div>
 </section>

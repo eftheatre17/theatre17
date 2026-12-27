@@ -13,7 +13,13 @@ layout: layouts/base.njk
                 Stages ponctuels · Prise de parole en public
                 {%- endif -%}
             </p>
-            <h1>{{ titre1 | safe }}</h1>
+            <h1>
+                {%- if titreLignes and titreLignes.length -%}
+                {%- for ligne in titreLignes %}{{ ligne }}{% if not loop.last %}<br>{% endif %}{% endfor -%}
+                {%- else -%}
+                {{ titre1 | safe }}
+                {%- endif -%}
+            </h1>
             {% if intro or chapeau %}
             <p>{{ intro or chapeau }}</p>
             {% endif %}
@@ -74,9 +80,15 @@ layout: layouts/base.njk
 
             <div class="filtres" role="group" aria-label="Filtrer par tranche d'âge">
                 <button type="button" class="filtre-btn" data-filtre="tous" aria-pressed="true">Tous ({{ cours.length }})</button>
+                {%- if not publicsDisponibles or publicsDisponibles.enfants %}
                 <button type="button" class="filtre-btn" data-filtre="enfants" aria-pressed="false">Enfants</button>
+                {%- endif %}
+                {%- if not publicsDisponibles or publicsDisponibles.ados %}
                 <button type="button" class="filtre-btn" data-filtre="ados" aria-pressed="false">{{ labelAdos or 'Ados' }}</button>
+                {%- endif %}
+                {%- if not publicsDisponibles or publicsDisponibles.adultes %}
                 <button type="button" class="filtre-btn" data-filtre="adultes" aria-pressed="false">Adultes</button>
+                {%- endif %}
             </div>
         </div>
 
@@ -91,7 +103,12 @@ layout: layouts/base.njk
             </div>
             {%- for c in cours %}
             <div class="horaire-ligne" data-public="{{ c.public }}">
-                <span class="horaire-ligne__nom">{{ c.nom }}</span>
+                <span class="horaire-ligne__nom">
+                    {{ c.nom }}
+                    {%- if c.statut %}
+                    <span class="horaire-badge {% if c.complet %}horaire-badge--complet{% else %}horaire-badge--dispo{% endif %}">{{ c.statut }}</span>
+                    {%- endif %}
+                </span>
                 <span class="horaire-ligne__jour">{{ c.jour }}</span>
                 <span>{{ c.horaire }}</span>
                 <span class="horaire-ligne__tarif">
@@ -99,6 +116,12 @@ layout: layouts/base.njk
                     {%- if c.trimestre %}
                     <span class="horaire-ligne__sub">ou {{ c.trimestre }} par trimestre</span>
                     {%- endif %}
+                    {%- if c.janvierJuin %}
+                    <span class="horaire-ligne__sub">{{ c.janvierJuin }}</span>
+                    {%- endif %}
+                    {%- for st in c.sousTarifs %}
+                    <span class="horaire-ligne__sub">{{ st }}</span>
+                    {%- endfor %}
                 </span>
                 {% if c.note %}<p class="horaire-ligne__note">{{ c.note }}</p>{% endif %}
             </div>
@@ -112,7 +135,7 @@ layout: layouts/base.njk
                 <p class="etiquette">Formules &amp; tarifs</p>
                 <h2>Les prochains stages</h2>
             </div>
-            <p>En week-end ou à la journée selon les demandes, ainsi qu'en intervention sur site pour entreprises, collèges, lycées et associations.</p>
+            <p>Stages à la journée pour adultes, collégiens et lycéens, ainsi qu'en intervention sur site pour entreprises, collèges, lycées et associations.</p>
         </div>
 
         <div class="stages-cartes">

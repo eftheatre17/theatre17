@@ -1,0 +1,12 @@
+---
+pagination:
+  data: drive.inscriptions
+  size: 1
+  alias: pageDrive
+  addAllPagesToCollections: true
+layout: layouts/inscription.njk
+permalink: "{{ pageDrive.permalink }}"
+---
+{# Page d'inscription (cours hebdomadaires ou stages) générée dynamiquement
+   depuis le dossier Google Drive correspondant. Le rendu complet est porté par
+   src/_includes/layouts/inscription.njk et src/pages-inscriptions.11tydata.js. #}

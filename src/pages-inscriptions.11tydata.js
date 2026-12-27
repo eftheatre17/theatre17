@@ -1,0 +1,20 @@
+module.exports = {
+  eleventyComputed: {
+    title: (data) => data.pageDrive?.title,
+    description: (data) => data.pageDrive?.description,
+    ogTitle: (data) => data.pageDrive?.ogTitle,
+    ogDescription: (data) => data.pageDrive?.ogDescription,
+    titreLignes: (data) => data.pageDrive?.titreLignes,
+    lieu: (data) => data.pageDrive?.lieu,
+    chapeau: (data) => data.pageDrive?.chapeau,
+    intro: (data) => data.pageDrive?.intro,
+    formUrl: (data) => data.pageDrive?.formUrl,
+    labelAdos: (data) => data.pageDrive?.labelAdos,
+    publicsDisponibles: (data) => data.pageDrive?.publicsDisponibles,
+    saison: (data) => data.pageDrive?.saison,
+    cours: (data) => data.pageDrive?.cours,
+    stages: (data) => data.pageDrive?.stages,
+    modalites: (data) => data.pageDrive?.modalites,
+    jsonLd: (data) => data.pageDrive?.jsonLd,
+  },
+};

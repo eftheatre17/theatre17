@@ -1,0 +1,757 @@
+{
+  "syncedAt": "2026-11-24T14:24:26.905Z",
+  "source": {
+    "folderId": "1D2eNT9PTdWfO_ulTIapSJWcMMMj9InkS",
+    "mode": "public-html"
+  },
+  "site": {
+    "nom": "Théâtre 17",
+    "professeure": "Emmanuelle Foltête",
+    "url": "https://theatre17.fr",
+    "langue": "fr",
+    "contact": {
+      "telephoneAffiche": "+33 (0)6 60 71 11 86",
+      "telephoneLien": "+33660711186",
+      "email": "eftheatre17@gmail.com"
+    },
+    "legal": {
+      "siret": "52107895600039",
+      "adresse": "17-19 rue de l'Atlas",
+      "codePostal": "75019",
+      "ville": "Paris",
+      "pays": "FR",
+      "directeurPublication": "Emmanuelle Foltête",
+      "derniereMiseAJour": "16 août 2026"
+    },
+    "ogImage": "/social/og-image.jpg",
+    "lieux": [
+      {
+        "id": "foyer-ferdinand-rieux",
+        "nom": "Foyer Ferdinand Rieux",
+        "rue": "Rue de la Belle Aurore",
+        "codePostal": "17139",
+        "ville": "Dompierre-sur-Mer"
+      },
+      {
+        "id": "salle-des-fetes-la-jarrie",
+        "nom": "Salle des fêtes de La Jarrie",
+        "rue": "Rue de la Mairie",
+        "codePostal": "17220",
+        "ville": "La Jarrie"
+      },
+      {
+        "id": "salle-du-tilleul",
+        "nom": "Salle du Tilleul, Chagnolet",
+        "rue": "42B Grande Rue",
+        "codePostal": "17139",
+        "ville": "Dompierre-sur-Mer"
+      }
+    ],
+    "zonesDesservies": [
+      {
+        "nom": "Dompierre-sur-Mer",
+        "type": "City"
+      },
+      {
+        "nom": "La Jarrie",
+        "type": "City"
+      },
+      {
+        "nom": "La Rochelle",
+        "type": "City"
+      },
+      {
+        "nom": "Charente-Maritime",
+        "type": "AdministrativeArea"
+      }
+    ],
+    "nav": [
+      {
+        "texte": "Accueil",
+        "url": "/"
+      },
+      {
+        "texte": "Dompierre",
+        "url": "/dompierre/"
+      },
+      {
+        "texte": "La Jarrie",
+        "url": "/la-jarrie/"
+      },
+      {
+        "texte": "Cours d'éloquence",
+        "url": "/eloquence/"
+      },
+      {
+        "texte": "Contact",
+        "url": "/contact/"
+      }
+    ]
+  },
+  "siteCities": [
+    "Dompierre-sur-Mer",
+    "La Jarrie"
+  ],
+  "redirections": [
+    {
+      "ancienne": "/dompierre.html",
+      "nouvelle": "/dompierre/"
+    },
+    {
+      "ancienne": "/la-jarrie.html",
+      "nouvelle": "/la-jarrie/"
+    },
+    {
+      "ancienne": "/eloquence.html",
+      "nouvelle": "/eloquence/"
+    },
+    {
+      "ancienne": "/contact.html",
+      "nouvelle": "/contact/"
+    }
+  ],
+  "accueil": {
+    "folderName": "01-accueil",
+    "permalink": "/",
+    "pageType": "accueil",
+    "navOrder": 1,
+    "navLabel": "Accueil",
+    "title": "Cours de théâtre et d'éloquence — La Rochelle | Théâtre 17",
+    "description": "Cours de théâtre et d'éloquence pour enfants, adolescents et adultes à Dompierre-sur-Mer, La Jarrie et près de La Rochelle. Inscriptions 2026-2027 ouvertes.",
+    "ogTitle": "Théâtre 17 — Cours de théâtre enfants, ados et adultes",
+    "ogDescription": "Découvrez l'art du théâtre avec Emmanuelle Foltête. Cours pour tous niveaux à La Rochelle et environs.",
+    "etiquette": "Charente-Maritime · Saison 2026–2027",
+    "titrePrincipal": "Cours de théâtre & éloquence",
+    "titrePrincipalHtml": "Cours de <span>théâtre</span> &amp; éloquence",
+    "accroche": "Venez découvrir votre potentiel scénique. Cours hebdomadaires pour enfants dès 7 ans, adolescents et adultes à Dompierre-sur-Mer et La Jarrie, et stages d'éloquence près de La Rochelle.",
+    "accrocheLower": "venez découvrir votre potentiel scénique. Cours hebdomadaires pour enfants dès 7 ans, adolescents et adultes à Dompierre-sur-Mer et La Jarrie, et stages d'éloquence près de La Rochelle.",
+    "accrocheDejaPrefixee": false,
+    "introOffres": "Venez explorer l'art dramatique à travers des cours adaptés à tous les niveaux, des débutants aux confirmés. Enfants dès 7 ans, adolescents et adultes se retrouvent chaque semaine à Dompierre-sur-Mer et à La Jarrie, près de La Rochelle.",
+    "titreValeurs": "Nous rejoindre vous intéresse ?",
+    "introValeurs": "Rejoindre un club de théâtre, c'est retrouver le même groupe chaque semaine, toute l'année, avec l'humain au cœur de chaque séance : le développement personnel et le lien social y sont la première richesse.",
+    "portraitPhoto": "moi.png",
+    "portraitAlt": "Portrait d'Emmanuelle Foltête, professeure de théâtre et d'éloquence à La Rochelle, Dompierre-sur-Mer et La Jarrie",
+    "carrousel": [
+      {
+        "photo": "theatre1.png",
+        "onglet": "01 · Expression",
+        "titre": "Un espace d'expression libre",
+        "legende": "Développez votre potentiel sur scène au sein d'une ambiance chaleureuse",
+        "alt": "Scène de théâtre moderne avec un éclairage chaleureux"
+      },
+      {
+        "photo": "theatre2.png",
+        "onglet": "02 · Collectif",
+        "titre": "Apprentissage collectif",
+        "legende": "Cours adaptés à tous âges et tous niveaux, enfants comme adultes",
+        "alt": "Cours de théâtre réunissant plusieurs élèves"
+      },
+      {
+        "photo": "theatre3.png",
+        "onglet": "03 · Compétences",
+        "titre": "Compétences",
+        "legende": "Vous maîtriserez les techniques de diction, d'expression et de jeu scénique",
+        "alt": "Texte de théâtre annoté lors d'une répétition"
+      }
+    ],
+    "reperes": [
+      {
+        "titre": "Dès 7 ans",
+        "precision": "Enfants, ados et adultes, tous niveaux"
+      },
+      {
+        "titre": "Dompierre & La Jarrie",
+        "precision": "Près de La Rochelle (Charente-Maritime)"
+      },
+      {
+        "titre": "Depuis 2017",
+        "precision": "Cours & stages autour de La Rochelle"
+      },
+      {
+        "titre": "Spectacles",
+        "precision": "Représentations sur scène chaque saison"
+      }
+    ],
+    "offres": [
+      {
+        "id": "Offre 1 — Cours hebdomadaires",
+        "vedette": true,
+        "etiquette": "Hebdomadaire · Septembre à juin",
+        "titre": "Cours de théâtre enfants et ados",
+        "paragraphes": [
+          "Développez votre expressivité, votre présence scénique et votre créativité à travers des exercices pratiques et des mises en scène collectives. Les groupes se retrouvent une fois par semaine de septembre à juin, par tranche d'âge, et montent ensemble un spectacle de fin d'année. Débutants bienvenus, dès 7 ans."
+        ],
+        "metaLabel": "Lieux :",
+        "metaValeur": "Dompierre-sur-Mer, La Jarrie",
+        "photo": "theatre2.png",
+        "alt": "Apprentissage du théâtre en groupe",
+        "boutons": [
+          {
+            "texte": "Nos cours à Dompierre",
+            "url": "/dompierre/",
+            "classe": "btn"
+          },
+          {
+            "texte": "Nos cours à La Jarrie",
+            "url": "/la-jarrie/",
+            "classe": "btn btn--contour"
+          }
+        ]
+      },
+      {
+        "id": "Offre 2 — Cours d'éloquence",
+        "vedette": false,
+        "etiquette": "Stages ponctuels",
+        "titre": "Cours d'éloquence",
+        "paragraphes": [
+          "Maîtrisez l'art de la prise de parole en public. Apprenez à communiquer avec assurance et impact, dans toutes les situations professionnelles et personnelles."
+        ],
+        "metaLabel": "Lieu :",
+        "metaValeur": "Dompierre-sur-Mer",
+        "photo": "eloquence.png",
+        "alt": "Prise de parole en public lors d'un cours d'éloquence",
+        "boutons": [
+          {
+            "texte": "Plus d'informations",
+            "url": "/eloquence/",
+            "classe": "btn btn--contour"
+          }
+        ]
+      },
+      {
+        "id": "Offre 3 — Ateliers thématiques",
+        "vedette": false,
+        "etiquette": "Projets sur mesure",
+        "titre": "Ateliers thématiques",
+        "paragraphes": [
+          "Contactez-moi pour créer un atelier sur mesure : improvisation, travail du corps, voix, texte classique ou contemporain. Tout s'apprend !"
+        ],
+        "metaLabel": "Public :",
+        "metaValeur": "enfants, adolescents, adultes, débutants et confirmés",
+        "photo": "theatre1.png",
+        "alt": "Atelier de théâtre sur une scène éclairée",
+        "boutons": [
+          {
+            "texte": "Contactez-moi",
+            "url": "/contact/",
+            "classe": "btn btn--contour"
+          }
+        ]
+      }
+    ],
+    "biographie": [
+      {
+        "text": "Une vie de théâtre, de Nice à La Rochelle en passant par Paris.",
+        "richHtml": "Une vie de théâtre, de Nice à La Rochelle en passant par Paris."
+      },
+      {
+        "text": "Dès 6 ans, j'ai découvert le théâtre à Nice, et très vite, monter sur scène est devenu une évidence : un moyen de m'épanouir, de m'exprimer et d'aller à la rencontre des mots, des histoires et de leurs personnages.",
+        "richHtml": "Dès 6 ans, j&#39;ai découvert le théâtre à Nice, et très vite, monter sur scène est devenu une évidence : un moyen de m&#39;épanouir, de m&#39;exprimer et d&#39;aller à la rencontre des mots, des histoires et de leurs personnages."
+      },
+      {
+        "text": "Après le Cousin Bibi Club, le Conservatoire, l'Espace Magnan et l'Université de théâtre, j'ai intégré une compagnie, joué, écrit, et complété mon parcours par un diplôme complet de maquilleuse professionnelle, de multiflexologue du visage et d'un bachelor chargée de projets événementiels.",
+        "richHtml": "Après le Cousin Bibi Club, le Conservatoire, l&#39;Espace Magnan et l&#39;Université de théâtre, j&#39;ai intégré une compagnie, joué, écrit, et complété mon parcours par un diplôme complet de maquilleuse professionnelle, de multiflexologue du visage et d&#39;un bachelor chargée de projets événementiels."
+      },
+      {
+        "text": "Installée à La Rochelle depuis 2014, je suis professeure de théâtre et d'éloquence à Dompierre-sur-Mer, La Jarrie et La Rochelle depuis 2017. Je transmets ma passion à des enfants, des adolescents et des adultes, dans différentes structures privées (France Travail, Ville de La Rochelle, CIPECMA, Comédie La Rochelle, ISFAC) et publiques (lycées, collèges, écoles, associations).",
+        "richHtml": "Installée à La Rochelle depuis 2014, je suis professeure de théâtre et d&#39;éloquence à Dompierre-sur-Mer, La Jarrie et La Rochelle depuis 2017. Je transmets ma passion à des enfants, des adolescents et des adultes, dans différentes structures privées (France Travail, Ville de La Rochelle, CIPECMA, Comédie La Rochelle, ISFAC) et publiques (lycées, collèges, écoles, associations)."
+      },
+      {
+        "text": "Transmettre, c'est apprendre une deuxième fois — et c'est une source infinie de plaisir, de rencontres, de surprises, d'émotions partagées et d'adrénaline dont je ne pourrais plus me passer.",
+        "richHtml": "Transmettre, c&#39;est apprendre une deuxième fois — et c&#39;est une source infinie de plaisir, de rencontres, de surprises, d&#39;émotions partagées et d&#39;adrénaline dont je ne pourrais plus me passer."
+      }
+    ],
+    "jalons": [
+      {
+        "etape": "Dès 6 ans",
+        "detail": "Découverte du théâtre à Nice"
+      },
+      {
+        "etape": "Parcours",
+        "detail": "Conservatoire, Université de théâtre, compagnie, jeu & écriture"
+      },
+      {
+        "etape": "2014",
+        "detail": "Installation à La Rochelle"
+      },
+      {
+        "etape": "2017",
+        "detail": "Professeure de théâtre et d'éloquence en Charente-Maritime"
+      }
+    ],
+    "valeurs": [
+      {
+        "titre": "Confiance en soi",
+        "texte": "Apprenez à vous exprimer avec assurance, développez votre présence et votre impact personnel. Le théâtre aide à surmonter la timidité et à oser se montrer."
+      },
+      {
+        "titre": "Créativité",
+        "texte": "Développez votre imagination et votre capacité à créer des personnages, des situations, des émotions. Explorez de nouvelles facettes de votre personnalité."
+      },
+      {
+        "titre": "Travail d'équipe",
+        "texte": "Apprenez à écouter, à vous adapter, à collaborer. Le théâtre est une pratique collective qui forge des liens durables et développe l'empathie."
+      }
+    ],
+    "jsonLd": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Person\",\n  \"@id\": \"https://theatre17.fr/#emmanuelle\",\n  \"name\": \"Emmanuelle Foltête\",\n  \"jobTitle\": \"Professeure de théâtre et d'éloquence\",\n  \"description\": \"Professeure de théâtre et d'éloquence à Dompierre-sur-Mer, La Jarrie et La Rochelle depuis 2017.\",\n  \"url\": \"https://theatre17.fr\",\n  \"worksFor\": {\n    \"@id\": \"https://theatre17.fr/#organisation\"\n  }\n}"
+  },
+  "inscriptions": [
+    {
+      "folderName": "02-dompierre",
+      "permalink": "/dompierre/",
+      "pageType": "cours",
+      "navOrder": 2,
+      "navLabel": "Dompierre",
+      "title": "Cours de théâtre enfants, ados, adultes — Dompierre-sur-Mer",
+      "description": "Cours de théâtre à Dompierre-sur-Mer : enfants dès 9 ans, adolescents et adultes, le mardi et le mercredi au Foyer Ferdinand Rieux. Cours d'essai gratuit et intégration possible en janvier 2027.",
+      "ogTitle": "Cours de théâtre à Dompierre-sur-Mer — Inscriptions",
+      "ogDescription": "Cours de théâtre à Dompierre-sur-Mer : enfants dès 9 ans, adolescents et adultes, le mardi et le mercredi au Foyer Ferdinand Rieux. Cours d'essai gratuit et intégration possible en janvier 2027.",
+      "titreLignes": [
+        "Cours de théâtre",
+        "Dompierre-sur-Mer (17)"
+      ],
+      "lieu": "Dompierre-sur-Mer",
+      "chapeau": "Cours hebdomadaires de théâtre pour enfants dès 9 ans, adolescents et adultes, le mardi et le mercredi au Foyer Ferdinand Rieux. Possibilité d'intégrer les cours enfants et ados en janvier 2027.",
+      "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLScKDcb_SrY0PC1o8ZYGPuqf2GlbtAkU0VJZ6r3TB3fWLIXnVg/viewform",
+      "labelAdos": "Ados",
+      "publicsDisponibles": {
+        "enfants": true,
+        "ados": true,
+        "adultes": true
+      },
+      "saison": {
+        "annee": "2026-2027",
+        "salle": "Foyer Ferdinand Rieux",
+        "adresse": "Rue de la Belle Aurore, 17139 Dompierre-sur-Mer",
+        "salleId": "foyer-ferdinand-rieux",
+        "reprise": "le mardi 8 septembre 2026",
+        "fin": "le 13 juin 2027",
+        "dateDebutIso": "2026-09-08",
+        "dateFinIso": "2027-06-13",
+        "dureeIso": "PT1H20M",
+        "association": "DVAS",
+        "adhesion": "15 € par personne (ou 20 € pour toute la famille)",
+        "essai": "Un cours d'essai gratuit est proposé. Possibilité d'intégrer les cours enfants et ados en janvier 2027 avec la réduction d'un trimestre."
+      },
+      "cours": [
+        {
+          "nom": "Enfants 9-11 ans",
+          "public": "enfants",
+          "statut": null,
+          "complet": false,
+          "jour": "Mercredi",
+          "horaire": "11h – 12h20",
+          "an": "330 €",
+          "trimestre": "110 €",
+          "janvierJuin": "220 € de janvier à juin",
+          "sousTarifs": [],
+          "note": null
+        },
+        {
+          "nom": "Enfants 9-12 ans",
+          "public": "enfants",
+          "statut": null,
+          "complet": false,
+          "jour": "Mardi",
+          "horaire": "17h30 – 18h50",
+          "an": "330 €",
+          "trimestre": "110 €",
+          "janvierJuin": "220 € de janvier à juin",
+          "sousTarifs": [],
+          "note": null
+        },
+        {
+          "nom": "Adolescents 12-17 ans",
+          "public": "ados",
+          "statut": null,
+          "complet": false,
+          "jour": "Mercredi",
+          "horaire": "15h – 17h",
+          "an": "390 €",
+          "trimestre": "130 €",
+          "janvierJuin": "260 € de janvier à juin",
+          "sousTarifs": [],
+          "note": null
+        },
+        {
+          "nom": "Adultes",
+          "public": "adultes",
+          "statut": null,
+          "complet": false,
+          "jour": "Mardi",
+          "horaire": "19h – 21h30",
+          "an": "450 €",
+          "trimestre": "150 €",
+          "janvierJuin": null,
+          "sousTarifs": [],
+          "note": "Le créneau pour jouer une pièce et s'investir pleinement sur l'année, avec deux représentations."
+        }
+      ],
+      "modalites": [
+        "Possibilité d'intégrer les cours enfants et adolescents en janvier 2027 avec la réduction d'un trimestre (220 € pour les enfants, 260 € pour les adolescents, + adhésion DVAS).",
+        "30 cours par an et au moins un spectacle fin mai ou juin 2027 (possibilité de jouer en décembre 2026).",
+        "Il n'existe pas d'inscription au trimestre : engagement sur les trois trimestres. Règlement possible en trois chèques remis ensemble (septembre, décembre et mars).",
+        "Adhésion familiale de 20 € pour l'ensemble des adhérent·e·s DVAS d'une même famille (au lieu de 15 € par personne).",
+        "Les anciens élèves sont prioritaires jusqu'à mi-septembre 2026.",
+        "Communication et envoi des textes via WhatsApp. Tenue confortable et bouteille d'eau conseillées."
+      ],
+      "jsonLd": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Course\",\n  \"name\": \"Cours de théâtre à Dompierre-sur-Mer\",\n  \"description\": \"Cours hebdomadaires de théâtre pour enfants dès 9 ans, adolescents et adultes, le mardi et le mercredi au Foyer Ferdinand Rieux. Possibilité d'intégrer les cours enfants et ados en janvier 2027.\",\n  \"url\": \"https://theatre17.fr/dompierre/\",\n  \"inLanguage\": \"fr\",\n  \"provider\": {\n    \"@id\": \"https://theatre17.fr/#organisation\"\n  },\n  \"audience\": {\n    \"@type\": \"PeopleAudience\",\n    \"audienceType\": \"Enfants, adolescents et adultes\",\n    \"suggestedMinAge\": 9\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"category\": \"Cours annuel\",\n    \"price\": \"330\",\n    \"priceCurrency\": \"EUR\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"url\": \"https://theatre17.fr/dompierre/\"\n  },\n  \"hasCourseInstance\": {\n    \"@type\": \"CourseInstance\",\n    \"courseMode\": \"onsite\",\n    \"courseWorkload\": \"PT1H20M\",\n    \"startDate\": \"2026-09-08\",\n    \"endDate\": \"2027-06-13\",\n    \"location\": {\n      \"@id\": \"https://theatre17.fr/#foyer-ferdinand-rieux\"\n    }\n  }\n}"
+    },
+    {
+      "folderName": "03-la-jarrie",
+      "permalink": "/la-jarrie/",
+      "pageType": "cours",
+      "navOrder": 3,
+      "navLabel": "La Jarrie",
+      "title": "Cours de théâtre enfants, ados, adultes — La Jarrie (17)",
+      "description": "Cours de théâtre à La Jarrie (17) : enfants dès 7 ans, adolescents et adultes, les lundi, jeudi et vendredi à la salle des fêtes. Intégration possible en janvier 2027 sur les créneaux disponibles.",
+      "ogTitle": "Cours de théâtre à La Jarrie — Inscriptions",
+      "ogDescription": "Cours de théâtre à La Jarrie (17) : enfants dès 7 ans, adolescents et adultes, les lundi, jeudi et vendredi à la salle des fêtes. Intégration possible en janvier 2027 sur les créneaux disponibles.",
+      "titreLignes": [
+        "Cours de théâtre",
+        "La Jarrie (17)"
+      ],
+      "lieu": "La Jarrie",
+      "chapeau": "Cours hebdomadaires de théâtre pour enfants dès 7 ans, adolescents et adultes, les lundi, jeudi et vendredi à la salle des fêtes. Intégration possible en janvier 2027 sur les créneaux disponibles.",
+      "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLScvHYkUNA4O41ntUlU8HxDPsQ_0CJb5WE-u8Gjla2vjPShoWw/viewform",
+      "labelAdos": "Ados",
+      "publicsDisponibles": {
+        "enfants": true,
+        "ados": true,
+        "adultes": true
+      },
+      "saison": {
+        "annee": "2026-2027",
+        "salle": "Salle des fêtes de La Jarrie",
+        "adresse": "Rue de la Mairie, 17220 La Jarrie",
+        "salleId": "salle-des-fetes-la-jarrie",
+        "reprise": "le 7 septembre 2026",
+        "fin": "",
+        "dateDebutIso": "2026-09-07",
+        "dateFinIso": "",
+        "dureeIso": "PT1H15M",
+        "association": "ESL",
+        "adhesion": "10 € par personne, 20 € pour le cours adulte",
+        "essai": "Les deux premières semaines, du 7 au 18 septembre, sont gratuites. Intégration possible en janvier 2027 sur les créneaux disponibles."
+      },
+      "cours": [
+        {
+          "nom": "Enfants 7-9 ans",
+          "public": "enfants",
+          "statut": "2 places",
+          "complet": false,
+          "jour": "Jeudi",
+          "horaire": "17h – 18h15",
+          "an": "310 €",
+          "trimestre": null,
+          "janvierJuin": "200 € de janvier à juin",
+          "sousTarifs": [],
+          "note": null
+        },
+        {
+          "nom": "Enfants 9-12 ans",
+          "public": "enfants",
+          "statut": "Complet",
+          "complet": true,
+          "jour": "Lundi",
+          "horaire": "17h30 – 18h55",
+          "an": "310 €",
+          "trimestre": null,
+          "janvierJuin": null,
+          "sousTarifs": [],
+          "note": "Complet — possibilité de s'inscrire au cours du mardi (17h30 – 18h50) au Foyer Ferdinand Rieux à Dompierre-sur-Mer (il reste 3 places)."
+        },
+        {
+          "nom": "Enfants 9-12 ans",
+          "public": "enfants",
+          "statut": "Complet",
+          "complet": true,
+          "jour": "Vendredi",
+          "horaire": "17h – 18h25",
+          "an": "310 €",
+          "trimestre": null,
+          "janvierJuin": null,
+          "sousTarifs": [],
+          "note": "Complet — possibilité de s'inscrire au cours du mardi (17h30 – 18h50) au Foyer Ferdinand Rieux à Dompierre-sur-Mer (il reste 3 places)."
+        },
+        {
+          "nom": "Adolescents 12-17 ans",
+          "public": "ados",
+          "statut": "2 places",
+          "complet": false,
+          "jour": "Vendredi",
+          "horaire": "18h30 – 20h",
+          "an": "310 €",
+          "trimestre": null,
+          "janvierJuin": "200 € de janvier à juin",
+          "sousTarifs": [],
+          "note": null
+        },
+        {
+          "nom": "Adultes",
+          "public": "adultes",
+          "statut": "Complet",
+          "complet": true,
+          "jour": "Vendredi",
+          "horaire": "20h10 – 22h",
+          "an": "340 €",
+          "trimestre": null,
+          "janvierJuin": null,
+          "sousTarifs": [],
+          "note": "Complet — cours à la carte (scènes sur un thème choisi, une représentation en fin d'année). Pour monter une pièce sur l'année : cours adulte le mardi 19h – 21h30 à Dompierre-sur-Mer."
+        }
+      ],
+      "modalites": [
+        "Possibilité d'intégrer les créneaux disponibles (7-9 ans et 12-17 ans) en janvier 2027 avec la réduction d'un trimestre (200 € de janvier à juin + 10 € d'adhésion ESL).",
+        "Deux spectacles : un en décembre 2026, en partenariat avec la mairie de La Jarrie (participation facultative), et un autre en mai ou juin 2027 avec l'ensemble des participants.",
+        "L'inscription est définitive sur toute l'année scolaire (pas d'inscription au trimestre). Règlement possible en trois chèques remis avant octobre (octobre, janvier, avril) ou en ligne sur HelloAsso (esl-lajarrie.jimdofree.com).",
+        "Après les cours d'essai, le dossier d'inscription et le règlement sont gérés par l'association ESL (39 Rue des Canons, 17220 La Jarrie), et non par Emmanuelle.",
+        "Communication et envoi des textes via WhatsApp. Tenue confortable et bouteille d'eau conseillées."
+      ],
+      "jsonLd": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Course\",\n  \"name\": \"Cours de théâtre à La Jarrie\",\n  \"description\": \"Cours hebdomadaires de théâtre pour enfants dès 7 ans, adolescents et adultes, les lundi, jeudi et vendredi à la salle des fêtes. Intégration possible en janvier 2027 sur les créneaux disponibles.\",\n  \"url\": \"https://theatre17.fr/la-jarrie/\",\n  \"inLanguage\": \"fr\",\n  \"provider\": {\n    \"@id\": \"https://theatre17.fr/#organisation\"\n  },\n  \"audience\": {\n    \"@type\": \"PeopleAudience\",\n    \"audienceType\": \"Enfants, adolescents et adultes\",\n    \"suggestedMinAge\": 7\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"category\": \"Cours annuel\",\n    \"price\": \"310\",\n    \"priceCurrency\": \"EUR\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"url\": \"https://theatre17.fr/la-jarrie/\"\n  },\n  \"hasCourseInstance\": {\n    \"@type\": \"CourseInstance\",\n    \"courseMode\": \"onsite\",\n    \"courseWorkload\": \"PT1H15M\",\n    \"startDate\": \"2026-09-07\",\n    \"location\": {\n      \"@id\": \"https://theatre17.fr/#salle-des-fetes-la-jarrie\"\n    }\n  }\n}"
+    },
+    {
+      "folderName": "04-eloquence",
+      "permalink": "/eloquence/",
+      "pageType": "stages",
+      "navOrder": 4,
+      "navLabel": "Cours d'éloquence",
+      "title": "Stages d'éloquence à Dompierre-sur-Mer | Théâtre 17",
+      "description": "Stages d'éloquence près de La Rochelle : prise de parole en public, gestion du trac, posture et voix. Prochaines dates en février 2027 (adultes et ados), groupe de 10 maximum.",
+      "ogTitle": "Cours d'éloquence — Inscriptions",
+      "ogDescription": "Stages d'éloquence près de La Rochelle : prise de parole en public, gestion du trac, posture et voix. Prochaines dates en février 2027 (adultes et ados), groupe de 10 maximum.",
+      "titreLignes": [
+        "Cours d'éloquence",
+        "Dompierre-sur-Mer (17)"
+      ],
+      "lieu": "Cours d'éloquence",
+      "intro": "Maîtrisez l'art de la prise de parole en public : voix, posture, structure du propos, gestion du trac.",
+      "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSekTxzmU3o4qataYryi6I_Kkjj0RHyLbMBeatTYdtPjiJEEjQ/viewform",
+      "saison": {
+        "salle": "Salle du Tilleul, Chagnolet",
+        "adresse": "42B Grande Rue, 17139 Dompierre-sur-Mer",
+        "salleId": "salle-du-tilleul",
+        "groupe": "Limité à 10 personnes maximum",
+        "dureeIso": "PT7H"
+      },
+      "stages": [
+        {
+          "nom": "Stage adultes (à la journée)",
+          "dates": "Dimanche 7 février 2027 et dimanche 28 février 2027",
+          "horaire": "10h – 18h, pause déjeuner de 13h à 14h",
+          "tarifs": [
+            "120 € la journée (220 € pour deux personnes)",
+            "110 € la journée pour les adhérents Du vert à soi (200 € pour deux)"
+          ],
+          "datesIso": [
+            "2027-02-07",
+            "2027-02-28"
+          ],
+          "prixPlancher": 120,
+          "disponible": true
+        },
+        {
+          "nom": "Stage collégiens et lycéens (ados)",
+          "dates": "Lundi 15 février 2027",
+          "horaire": "10h – 18h, pause déjeuner de 13h à 14h",
+          "tarifs": [
+            "80 € la journée (150 € pour deux personnes)",
+            "70 € pour les adhérents Du vert à soi"
+          ],
+          "datesIso": [
+            "2027-02-15"
+          ],
+          "prixPlancher": 80,
+          "disponible": true
+        }
+      ],
+      "modalites": [
+        "Groupe limité à 10 personnes.",
+        "Un questionnaire est envoyé avant le stage pour cibler vos attentes.",
+        "À apporter : une tenue confortable qui vous ressemble, un casse-croûte, une bouteille d'eau et un carnet de notes.",
+        "Si ces dates ne conviennent pas, indiquez vos disponibilités : d'autres créneaux peuvent être ouverts.",
+        "Interventions sur site possibles pour les entreprises, collèges, lycées et associations."
+      ],
+      "jsonLd": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Course\",\n  \"name\": \"Cours d'éloquence — Théâtre 17\",\n  \"description\": \"Stages d'éloquence près de La Rochelle : prise de parole en public, gestion du trac, posture et voix. Prochaines dates en février 2027 (adultes et ados), groupe de 10 maximum.\",\n  \"url\": \"https://theatre17.fr/eloquence/\",\n  \"inLanguage\": \"fr\",\n  \"provider\": {\n    \"@id\": \"https://theatre17.fr/#organisation\"\n  },\n  \"offers\": [\n    {\n      \"@type\": \"Offer\",\n      \"category\": \"Stage collégiens et lycéens (ados)\",\n      \"price\": \"80\",\n      \"priceCurrency\": \"EUR\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"url\": \"https://theatre17.fr/eloquence/\"\n    },\n    {\n      \"@type\": \"Offer\",\n      \"category\": \"Stage adultes (à la journée)\",\n      \"price\": \"120\",\n      \"priceCurrency\": \"EUR\",\n      \"availability\": \"https://schema.org/InStock\",\n      \"url\": \"https://theatre17.fr/eloquence/\"\n    }\n  ],\n  \"hasCourseInstance\": [\n    {\n      \"@type\": \"CourseInstance\",\n      \"name\": \"Stage adultes (à la journée)\",\n      \"courseMode\": \"onsite\",\n      \"courseWorkload\": \"PT7H\",\n      \"startDate\": \"2027-02-07\",\n      \"endDate\": \"2027-02-07\",\n      \"maximumAttendeeCapacity\": 10,\n      \"location\": {\n        \"@id\": \"https://theatre17.fr/#salle-du-tilleul\"\n      }\n    },\n    {\n      \"@type\": \"CourseInstance\",\n      \"name\": \"Stage collégiens et lycéens (ados)\",\n      \"courseMode\": \"onsite\",\n      \"courseWorkload\": \"PT7H\",\n      \"startDate\": \"2027-02-15\",\n      \"endDate\": \"2027-02-15\",\n      \"maximumAttendeeCapacity\": 10,\n      \"location\": {\n        \"@id\": \"https://theatre17.fr/#salle-du-tilleul\"\n      }\n    },\n    {\n      \"@type\": \"CourseInstance\",\n      \"name\": \"Stage adultes (à la journée)\",\n      \"courseMode\": \"onsite\",\n      \"courseWorkload\": \"PT7H\",\n      \"startDate\": \"2027-02-28\",\n      \"endDate\": \"2027-02-28\",\n      \"maximumAttendeeCapacity\": 10,\n      \"location\": {\n        \"@id\": \"https://theatre17.fr/#salle-du-tilleul\"\n      }\n    }\n  ]\n}"
+    }
+  ],
+  "contact": {
+    "folderName": "05-contact",
+    "permalink": "/contact/",
+    "pageType": "contact",
+    "navOrder": 5,
+    "navLabel": "Contact",
+    "title": "Contact et mentions légales | Théâtre 17",
+    "description": "Contactez Emmanuelle Foltête pour les cours de théâtre et d'éloquence autour de La Rochelle. Mentions légales et confidentialité du site Théâtre 17.",
+    "ogTitle": "Contact & Mentions légales — Théâtre 17",
+    "ogDescription": "Contactez Emmanuelle Foltête pour les cours de théâtre et d'éloquence autour de La Rochelle. Mentions légales et confidentialité du site Théâtre 17.",
+    "titreAffiche": "Contact & informations",
+    "intro": "Pour toute question ou inscription, n'hésitez pas à me contacter.",
+    "titreBlocHoraires": "Horaires et planning",
+    "texteBlocHoraires": "Les cours sont organisés par groupes d'âge et de niveau sur différentes communes. Les détails figurent dans les formulaires de préinscription. Contactez-moi pour connaître les créneaux disponibles et trouver le cours adapté à vos besoins.",
+    "mentions": [
+      {
+        "titre": "1. Éditeur du site",
+        "id": null,
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "Le site <strong>theatre17.fr</strong> est édité par :",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "<strong>Emmanuelle Foltête</strong> — Professeure de théâtre et d&#39;éloquence — SIRET : 52107895600039 — 17-19 rue de l&#39;Atlas, 75019 Paris — Téléphone : +33 (0)6 60 71 11 86 — Email : eftheatre17@gmail.com.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Directrice de la publication : Emmanuelle Foltête.",
+            "isMaj": false
+          }
+        ]
+      },
+      {
+        "titre": "2. Hébergement",
+        "id": null,
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "Le site <strong>theatre17.fr</strong> est hébergé par GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Le nom de domaine <strong>theatre17.fr</strong> est enregistré auprès de GoDaddy.com, LLC, 2155 East GoDaddy Way, Tempe, AZ 85284, États-Unis.",
+            "isMaj": false
+          }
+        ]
+      },
+      {
+        "titre": "3. Propriété intellectuelle",
+        "id": null,
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "L&#39;ensemble des contenus présents sur ce site (textes, images, logos, vidéos) est la propriété exclusive d&#39;Emmanuelle Foltête ou de ses partenaires, sauf mention contraire. Toute reproduction, distribution, modification ou extraction, partielle ou complète, du contenu de ce site est interdite sans autorisation écrite préalable.",
+            "isMaj": false
+          }
+        ]
+      },
+      {
+        "titre": "4. Données personnelles",
+        "id": null,
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "Conformément au Règlement général sur la protection des données (RGPD), les données personnelles collectées via ce site sont protégées. Le responsable de traitement est Emmanuelle Foltête, joignable à l&#39;adresse eftheatre17@gmail.com.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Les données collectées via les formulaires de préinscription (nom, prénom, adresse email, numéro de téléphone) sont utilisées exclusivement pour l&#39;organisation des cours de théâtre et d&#39;éloquence. Elles ne sont ni vendues, ni cédées, ni communiquées à des tiers à des fins commerciales. Elles sont conservées le temps de la relation pédagogique, puis supprimées au plus tard trois ans après le dernier contact.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Vous disposez d&#39;un droit d&#39;accès, de rectification, d&#39;effacement, de portabilité et de limitation du traitement de vos données, ainsi que d&#39;un droit d&#39;opposition. Pour exercer ces droits, écrivez à eftheatre17@gmail.com. Vous pouvez également introduire une réclamation auprès de la CNIL (<a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener noreferrer\">www.cnil.fr</a>).",
+            "isMaj": false
+          }
+        ]
+      },
+      {
+        "titre": "5. Cookies et services tiers",
+        "id": "cookies",
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "<strong>Ce site ne dépose aucun cookie de sa propre initiative.</strong> Il n&#39;utilise ni cookie publicitaire, ni traceur, ni outil de mesure d&#39;audience. Les polices de caractères sont hébergées sur nos propres serveurs : leur affichage n&#39;entraîne aucune communication avec un service extérieur.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Un seul service tiers intervient sur ce site : <strong>Google Forms</strong>, utilisé pour les formulaires de préinscription des pages Dompierre, La Jarrie et Éloquence. Ce service est fourni par Google Ireland Limited et est susceptible de déposer des cookies sur votre appareil et de collecter votre adresse IP, y compris pour un transfert hors de l&#39;Union européenne.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Pour cette raison, <strong>votre accord vous est demandé dès votre arrivée sur le site</strong>, au moyen d&#39;un bandeau proposant d&#39;accepter ou de refuser, l&#39;un aussi accessible que l&#39;autre. Tant que vous n&#39;avez pas accepté, aucune donnée n&#39;est transmise à Google et les formulaires ne sont pas affichés.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Si vous refusez, vous pouvez toujours vous préinscrire par email, ou ouvrir le formulaire directement sur le site de Google — dans ce dernier cas, vous quittez theatre17.fr et les conditions de Google s&#39;appliquent.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Votre choix est conservé sur votre appareil afin d&#39;être respecté lors de vos prochaines visites. Vous pouvez <strong>le modifier à tout moment</strong> en cliquant sur « Gérer les cookies » en bas de chaque page.",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "Les données que vous saisissez dans ce formulaire sont soumises à la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">politique de confidentialité de Google</a>.",
+            "isMaj": false
+          }
+        ]
+      },
+      {
+        "titre": "6. Liens externes",
+        "id": null,
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "Ce site peut contenir des liens vers des sites tiers. Emmanuelle Foltête décline toute responsabilité quant au contenu de ces sites externes.",
+            "isMaj": false
+          }
+        ]
+      },
+      {
+        "titre": "7. Limitation de responsabilité",
+        "id": null,
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "Emmanuelle Foltête s&#39;efforce de fournir des informations exactes et à jour, sans pouvoir garantir leur exhaustivité. L&#39;utilisateur est invité à vérifier les informations auprès de l&#39;éditrice.",
+            "isMaj": false
+          }
+        ]
+      },
+      {
+        "titre": "8. Droit applicable",
+        "id": null,
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "Les présentes mentions légales sont soumises au droit français. En cas de litige, les tribunaux français sont seuls compétents.",
+            "isMaj": false
+          }
+        ]
+      },
+      {
+        "titre": "9. Contact",
+        "id": null,
+        "blocs": [
+          {
+            "type": "p",
+            "richHtml": "Pour toute question concernant ces mentions légales : Email : eftheatre17@gmail.com · Téléphone : +33 (0)6 60 71 11 86",
+            "isMaj": false
+          },
+          {
+            "type": "p",
+            "richHtml": "<em>Dernière mise à jour : 16 août 2026</em>",
+            "isMaj": true
+          }
+        ]
+      }
+    ],
+    "jsonLd": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ContactPage\",\n  \"name\": \"Contact — Théâtre 17\",\n  \"url\": \"https://theatre17.fr/contact/\",\n  \"mainEntity\": {\n    \"@id\": \"https://theatre17.fr/#organisation\"\n  }\n}"
+  },
+  "photos": [
+    "eloquence.png",
+    "moi.png",
+    "theatre1.png",
+    "theatre2.png",
+    "theatre3.png"
+  ]
+}

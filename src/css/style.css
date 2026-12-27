@@ -867,6 +867,30 @@ summary:focus-visible,
     color: var(--encre);
 }
 
+.horaire-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.14rem 0.45rem;
+    border-radius: 2px;
+    margin-left: 0.45rem;
+    vertical-align: middle;
+}
+
+.horaire-badge--complet {
+    background: var(--jour-doux);
+    color: var(--encre-douce);
+    border: 1px solid var(--trait-clair);
+}
+
+.horaire-badge--dispo {
+    background: rgba(224, 164, 88, 0.22);
+    color: #7A4B08;
+    border: 1px solid rgba(224, 164, 88, 0.55);
+}
+
 .horaire-ligne__jour {
     font-weight: 600;
     color: var(--rideau);

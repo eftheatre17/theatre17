@@ -8,10 +8,11 @@
             </p>
         </div>
         <div class="footer-links">
-            <a href="/dompierre/">Dompierre</a>
-            <a href="/la-jarrie/">La Jarrie</a>
-            <a href="/eloquence/">Éloquence</a>
-            <a href="/contact/">Contact &amp; Mentions légales</a>
+            {%- for lien in site.nav %}
+            {%- if lien.url != "/" %}
+            <a href="{{ lien.url }}">{% if lien.url == "/contact/" %}Contact &amp; Mentions légales{% else %}{{ lien.texte }}{% endif %}</a>
+            {%- endif %}
+            {%- endfor %}
             {# Retirer son consentement doit être aussi simple que de le donner. #}
             <button type="button" class="lien-bouton js-cookies-rouvrir">Gérer les cookies</button>
         </div>

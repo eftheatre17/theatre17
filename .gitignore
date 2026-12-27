@@ -11,3 +11,7 @@ beta/
 # audit technique et journal) : ignorés par Git et hors des sources du site.
 .suivi/
 
+# Exemple d'arborescence Google Drive (maquette de structure CMS, 1 dossier = 1 page)
+exemple-drive/
+
+
