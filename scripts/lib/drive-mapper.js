@@ -44,9 +44,14 @@ function splitTitreLignes(titre) {
   if (s.includes("\n")) {
     return s.split("\n").map((l) => l.trim()).filter(Boolean);
   }
-  if (s.includes(" — ")) {
-    const idx = s.indexOf(" — ");
-    return [s.slice(0, idx).trim(), s.slice(idx + 3).trim()].filter(Boolean);
+  // Séparateurs acceptés pour couper le titre sur 2 lignes, sans imposer de tiret :
+  // saut de ligne dans la cellule (traité ci-dessus), barre verticale « | », ou tiret
+  // entouré d'espaces (conservé pour les documents déjà rédigés ainsi).
+  for (const sep of [" | ", "|", " — ", " – "]) {
+    const idx = s.indexOf(sep);
+    if (idx > 0) {
+      return [s.slice(0, idx).trim(), s.slice(idx + sep.length).trim()].filter(Boolean);
+    }
   }
   return [s];
 }
@@ -423,6 +428,31 @@ function extractSuggestedMinAge(cours) {
   return ages.length > 0 ? Math.min(...ages) : null;
 }
 
+function extractBannerFields(kv, lieu) {
+  const rawPhoto = getText(kv, "photo banniere", "image banniere", "banniere");
+  const bannierePhoto = normalizePhotoFilename(rawPhoto);
+  if (!bannierePhoto) {
+    return {
+      bannierePhoto: null,
+      bannierePhotoInput: null,
+      banniereAlt: null,
+      bannierePosition: null,
+    };
+  }
+  const altRaw = getText(kv, "description photo banniere", "description banniere", "alt banniere");
+  const posRaw = normalizeKey(getText(kv, "cadrage banniere", "position banniere"));
+  let bannierePosition = null;
+  if (/haut|top/.test(posRaw)) bannierePosition = "center 18%";
+  else if (/centre|center|milieu|middle/.test(posRaw)) bannierePosition = "center 50%";
+  else if (/bas|bottom/.test(posRaw)) bannierePosition = "center 80%";
+  return {
+    bannierePhoto,
+    bannierePhotoInput: rawPhoto,
+    banniereAlt: altRaw || `Cours de théâtre à ${lieu}`,
+    bannierePosition,
+  };
+}
+
 function mapCoursPage(parsedDoc, meta, siteBase) {
   const kv = meta.kv;
   const formField = getField(kv, "lien google form", "google form", "formulaire");
@@ -539,6 +569,7 @@ function mapCoursPage(parsedDoc, meta, siteBase) {
     titreLignes: splitTitreLignes(titreAffiche),
     lieu,
     chapeau,
+    ...extractBannerFields(kv, lieu),
     formUrl,
     labelAdos,
     publicsDisponibles: {
@@ -646,7 +677,7 @@ function mapStagesPage(parsedDoc, meta, siteBase) {
   const jsonLdObj = {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: `${lieu} — Théâtre 17`,
+    name: `${lieu} (Théâtre 17)`,
     description: meta.seoDescription || intro,
     url: `${siteBase.url}${meta.permalink}`,
     inLanguage: siteBase.langue || "fr",
@@ -668,6 +699,7 @@ function mapStagesPage(parsedDoc, meta, siteBase) {
     titreLignes: splitTitreLignes(titreAffiche),
     lieu,
     intro,
+    ...extractBannerFields(kv, lieu),
     formUrl,
     saison,
     stages,
@@ -707,7 +739,7 @@ function mapContactPage(parsedDoc, meta, siteBase) {
   const jsonLdObj = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name: `Contact — ${siteBase.nom}`,
+    name: `Contact ${siteBase.nom}`,
     url: `${siteBase.url}${meta.permalink}`,
     mainEntity: { "@id": `${siteBase.url}/#organisation` },
   };

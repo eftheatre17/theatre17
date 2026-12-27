@@ -117,17 +117,23 @@ async function main() {
       const docHtml = await exportGoogleDocHtml(contentDoc.id, { apiKey });
       const parsedDoc = parseGoogleDocHtml(docHtml);
       const meta = extractPageMeta(parsedDoc, folder.title);
+      const folderPrefix = normalizePhotoFilename(folder.title);
+      let currentPage = null;
 
       if (meta.pageType === "accueil") {
         if (accueil) throw new Error("Plusieurs pages de type 'accueil' trouvées dans le Drive.");
         accueil = mapAccueil(parsedDoc, meta, siteBase);
+        currentPage = accueil;
       } else if (meta.pageType === "cours") {
-        inscriptions.push(mapCoursPage(parsedDoc, meta, siteBase));
+        currentPage = mapCoursPage(parsedDoc, meta, siteBase);
+        inscriptions.push(currentPage);
       } else if (meta.pageType === "stages") {
-        inscriptions.push(mapStagesPage(parsedDoc, meta, siteBase));
+        currentPage = mapStagesPage(parsedDoc, meta, siteBase);
+        inscriptions.push(currentPage);
       } else if (meta.pageType === "contact") {
         if (contact) throw new Error("Plusieurs pages de type 'contact' trouvées dans le Drive.");
         contact = mapContactPage(parsedDoc, meta, siteBase);
+        currentPage = contact;
       } else {
         throw new Error(
           `Type de page non reconnu ("${meta.pageType}") dans le dossier "${folder.title}".`
@@ -135,6 +141,7 @@ async function main() {
       }
 
       // Téléchargement éventuel des photos du dossier (sous-dossier photos/)
+      const localDownloaded = new Set();
       const photosFolder = children.find(
         (c) => c.kind === "folder" && c.title.toLowerCase() === "photos"
       );
@@ -148,16 +155,27 @@ async function main() {
           }
         }
         for (const imgEntry of photoEntries.filter(isImageEntry)) {
-          const filename = normalizePhotoFilename(imgEntry.title);
-          if (!filename) continue;
+          const rawName = normalizePhotoFilename(imgEntry.title);
+          if (!rawName) continue;
+          const filename =
+            meta.pageType === "accueil" || !folderPrefix ? rawName : `${folderPrefix}--${rawName}`;
           if (downloadedImages.has(filename)) {
             throw new Error(
               `Collision de nom de photo "${filename}" (présente dans plusieurs dossiers).`
             );
           }
-          const { buffer } = await downloadImageBuffer(imgEntry.id, filename, { apiKey });
+          const { buffer } = await downloadImageBuffer(imgEntry.id, rawName, { apiKey });
           await writeBufferAtomically(path.join(TMP_IMG_DIR, filename), buffer);
           downloadedImages.set(filename, buffer.length);
+          localDownloaded.add(filename);
+        }
+      }
+
+      // Résout une photo bannière stockée dans le sous-dossier photos/ de la page
+      if (currentPage && currentPage.bannierePhoto && meta.pageType !== "accueil" && folderPrefix) {
+        const prefixed = `${folderPrefix}--${currentPage.bannierePhoto}`;
+        if (localDownloaded.has(prefixed)) {
+          currentPage.bannierePhoto = prefixed;
         }
       }
     }

@@ -112,7 +112,26 @@ function validateDriveData(data, { imageDirs = [] } = {}) {
   }
 
   // 4. Pages cours / stages
+  const availableImagesForInscriptions = new Set();
+  for (const dir of imageDirs) {
+    if (dir && fs.existsSync(dir)) {
+      for (const f of fs.readdirSync(dir)) {
+        availableImagesForInscriptions.add(f);
+      }
+    }
+  }
+  const availableListForInscriptions = [...availableImagesForInscriptions].sort().join(", ");
+
   for (const p of inscriptions || []) {
+    if (
+      p.bannierePhoto &&
+      availableImagesForInscriptions.size > 0 &&
+      !availableImagesForInscriptions.has(p.bannierePhoto)
+    ) {
+      errors.push(
+        `Page ${p.permalink} : image bannière "${p.bannierePhotoInput || p.bannierePhoto}" introuvable. Disponibles : ${availableListForInscriptions}`
+      );
+    }
     if (!/^https?:\/\//i.test(p.formUrl || "")) {
       errors.push(`Page ${p.permalink} : Lien Google Form invalide ou manquant ("${p.formUrl}").`);
     }

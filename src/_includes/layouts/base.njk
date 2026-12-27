@@ -29,7 +29,7 @@
     <meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Théâtre 17 — cours de théâtre et d'éloquence avec {{ site.professeure }}">
+    <meta property="og:image:alt" content="Théâtre 17 : cours de théâtre et d'éloquence avec {{ site.professeure }}">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -131,7 +131,7 @@
       "@type": "WebSite",
       "@id": {{ (site.url + "/#site") | dump | safe }},
       "name": {{ site.nom | dump | safe }},
-      "alternateName": {{ "Théâtre 17 — Emmanuelle Foltête" | dump | safe }},
+      "alternateName": {{ "Théâtre 17 par Emmanuelle Foltête" | dump | safe }},
       "url": {{ (site.url + "/") | dump | safe }},
       "inLanguage": "fr",
       "publisher": { "@id": {{ (site.url + "/#organisation") | dump | safe }} }
@@ -171,7 +171,7 @@
 
     {% if beta %}
     <p class="bandeau-beta">
-        Version d'essai (pilotée par Google Drive) — le site en ligne reste
+        Version d'essai (pilotée par Google Drive). Le site en ligne reste
         <a href="https://theatre17.fr/">theatre17.fr</a>
     </p>
     {% endif %}

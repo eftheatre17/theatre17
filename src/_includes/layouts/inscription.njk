@@ -35,7 +35,7 @@ layout: layouts/base.njk
             {% if saison.salle %}
             <div>
                 <dt>Salle</dt>
-                <dd>{{ saison.salle }}{% if saison.adresse %} — {{ saison.adresse }}{% endif %}</dd>
+                <dd>{{ saison.salle }}{% if saison.adresse %}, {{ saison.adresse }}{% endif %}</dd>
             </div>
             {% endif %}
             {% if saison.reprise %}
@@ -65,6 +65,16 @@ layout: layouts/base.njk
         </dl>
     </div>
 </section>
+
+{% if bannierePhoto %}
+<div class="banniere-entree">
+    <div class="container">
+        <div class="banniere-entree__cadre"{% if bannierePosition %} style="--banniere-pos: {{ bannierePosition }};"{% endif %}>
+            {% image bannierePhoto, banniereAlt or ("Cours de théâtre à " + lieu), "(max-width: 1260px) 94vw, 1150px", "", true %}
+        </div>
+    </div>
+</div>
+{% endif %}
 
 {% if cours or stages %}
 <section class="section" id="horaires">
@@ -184,7 +194,7 @@ layout: layouts/base.njk
         <div class="form-cadre">
             <p class="etiquette">Préinscription</p>
             <h2 style="font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);text-transform:uppercase;margin:0.3rem 0 0.45rem;">
-                Formulaire — {{ lieu }}
+                Formulaire : {{ lieu }}
             </h2>
             <p style="color:var(--encre-douce);margin-bottom:1.25rem;">
                 Pour vous pré-inscrire, remplissez le formulaire. Les champs marqués d'un * sont obligatoires.
@@ -197,7 +207,7 @@ layout: layouts/base.njk
                vers Google — le repli ci-dessous reste affiché. #}
             <div class="form-zone"
                  data-form-url="{{ formUrl }}"
-                 data-form-titre="Formulaire de préinscription — {{ lieu }}">
+                 data-form-titre="Formulaire de préinscription : {{ lieu }}">
 
                 <div class="form-repli">
                     <p class="form-repli__texte">
@@ -212,7 +222,7 @@ layout: layouts/base.njk
                             <span class="form-repli__indice">(nouvel onglet)</span>
                         </a>
                         <a class="btn btn--contour"
-                           href="mailto:{{ site.contact.email }}?subject=Préinscription — {{ lieu }}">
+                           href="mailto:{{ site.contact.email }}?subject=Préinscription : {{ lieu }}">
                             M'écrire par email
                             <span class="form-repli__indice">(sans passer par Google)</span>
                         </a>

@@ -303,8 +303,10 @@ function parseCell(cellInnerHtml, styleFlags) {
   }
 
   const pMatches = [...cellInnerHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
+  // Un saut de ligne dans une cellule (Entrée ou Maj+Entrée) crée une ligne distincte.
   const paragraphs = pMatches
-    .map((m) => cleanPlainText(m[1]))
+    .flatMap((m) => m[1].split(/<br\s*\/?>/i))
+    .map((part) => cleanPlainText(part))
     .filter((txt) => txt.length > 0);
 
   const text = paragraphs.length > 0

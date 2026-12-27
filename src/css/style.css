@@ -832,6 +832,41 @@ summary:focus-visible,
     padding-top: 0.15rem;
 }
 
+/* Bannière panoramique d'entrée (Option A, optionnelle par page) */
+.bandeau-page:has(+ .banniere-entree) {
+    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.banniere-entree {
+    background: linear-gradient(to bottom, var(--plateau) 52%, var(--jour) 52%);
+}
+
+.banniere-entree__cadre {
+    height: clamp(160px, 22vw, 255px);
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--trait-clair);
+    border-top: 2px solid var(--ambre);
+    background: var(--plateau-eleve);
+}
+
+.banniere-entree__cadre picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.banniere-entree__cadre img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--banniere-pos, center 32%);
+}
+
+.banniere-entree + .section {
+    padding-top: clamp(2rem, 4vw, 3.25rem);
+}
+
 /* Tableau des cours scannable + filtres */
 .filtres-barre {
     display: flex;
